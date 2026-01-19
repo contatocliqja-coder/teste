@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AZ Transporte | Logística Premium</title>
+    
+    <!-- 
+        ================================================================
+        [1] FAVICON (ÍCONE DA ABA)
+        ================================================================
+    -->
+    <link rel="shortcut icon" href="favicon.png" type="image/png">
+
+    <!-- Fontes Modernas (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Ícones (Font Awesome) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        /* ================================================================
+           [2] CONFIGURAÇÃO DE CORES DA MARCA (EDITAR AQUI)
+           ================================================================
+        */
+        :root {
+            /* MUDE A COR ABAIXO PARA A COR DA LOGO DO CLIENTE 
+               Exemplos: 
+               Vermelho: #ef4444
+               Azul: #2563eb
+               Verde: #16a34a
+               Laranja Atual: #f97316 
+            */
+            --cor-destaque: #f97316; 
+            
+            /* Cores de Fundo (Dark Mode Premium) */
+            --bg-color: #020617;       /* Fundo quase preto */
+            --card-bg: #1e293b;        /* Fundo dos cartões */
+            
+            /* Textos */
+            --text-white: #f8fafc;
+            --text-gray: #94a3b8;
+            
+            /* Efeitos de Vidro */
+            --glass-bg: rgba(15, 23, 42, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- Estilos Gerais --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        html { scroll-behavior: smooth; }
+        a { text-decoration: none; transition: 0.3s; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- Header / Menu --- */
+        header {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1100px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 100px;
+            padding: 12px 30px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Área da Logo */
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-white);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Configuração para Imagem da Logo */
+        .logo img { 
+            height: 40px; /* Ajuste a altura conforme necessário */
+            width: auto; 
+        }
+        
+        .logo i { color: var(--cor-destaque); font-size: 1.4rem; }
+        .logo span { color: var(--cor-destaque); }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { color: var(--text-gray); font-weight: 500; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--text-white); transform: translateY(-2px); }
+
+        .btn-header {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-white);
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid var(--glass-border);
+            display: flex; align-items: center; gap: 8px;
+        }
+        .btn-header:hover { 
+            background: var(--cor-destaque); 
+            border-color: var(--cor-destaque);
+            color: white;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 140px; /* Espaço extra para o header */
+            padding-bottom: 80px;
+            background: 
+                linear-gradient(to right, #020617 25%, rgba(2, 6, 23, 0.7) 100%),
+                url('https://images.unsplash.com/photo-1599408034190-643922c19a9a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 500px; /* Formulário com largura fixa para elegância */
+            gap: 60px;
+            align-items: start;
+        }
+
+        .hero-text { align-self: center; }
+
+        .hero-tag {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            color: var(--cor-destaque);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 24px;
+            line-height: 1.1;
+            font-weight: 800;
+            background: linear-gradient(to bottom right, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            max-width: 550px;
+        }
+
+        /* --- Formulário Glassmorphism --- */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 32px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            margin-bottom: 6px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(2, 6, 23, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: white;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            margin-bottom: 16px;
+        }
+        
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 16px;
+        }
+
+        select.form-control option { background-color: var(--card-bg); }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--cor-destaque);
+            background: rgba(2, 6, 23, 0.9);
+            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.1); /* Sombra suave na cor destaque */
+        }
+
+        .form-row { display: flex; gap: 12px; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: var(--cor-destaque);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .btn-submit:hover {
+            filter: brightness(110%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        /* --- Seções --- */
+        .section-padding { padding: 100px 0; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 10px; }
+        .section-header p { color: var(--cor-destaque); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 2px;}
+
+        /* --- Cards de Processo --- */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .process-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 40px 30px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .process-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--cor-destaque);
+        }
+
+        .process-number {
+            position: absolute;
+            top: -20px; right: -20px;
+            font-size: 8rem;
+            font-weight: 900;
+            color: rgba(255,255,255,0.02);
+            line-height: 1;
+        }
+
+        .process-icon {
+            width: 60px; height: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--cor-destaque);
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin-bottom: 24px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .process-card h4 { font-size: 1.25rem; margin-bottom: 12px; color: var(--text-white); }
+        .process-card p { color: var(--text-gray); font-size: 0.95rem; }
+
+        /* --- Cidades e Tags --- */
+        .cities-grid {
+            display: flex; flex-wrap: wrap; justify-content: center;
+            gap: 12px; margin-top: 60px;
+        }
+
+        .city-tag {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            transition: 0.3s;
+        }
+        
+        .city-tag:hover, .city-tag.active {
+            border-color: var(--cor-destaque);
+            color: var(--text-white);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- FAQ --- */
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 16px;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .faq-question {
+            padding: 24px;
+            cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center;
+            font-weight: 600;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 24px;
+            color: var(--text-gray);
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .faq-item.active .faq-answer { max-height: 200px; padding-bottom: 24px; }
+        .faq-item.active .faq-question { color: var(--cor-destaque); }
+        .faq-item.active i { transform: rotate(180deg); transition: 0.3s; }
+
+        /* --- Footer --- */
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 60px 0 30px;
+            text-align: center;
+            color: var(--text-gray);
+            background: #000;
+        }
+
+        /* --- Mobile --- */
+        @media (max-width: 968px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+            .hero { padding-top: 100px; text-align: center; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { margin: 0 auto 30px; }
+            
+            /* Header Mobile */
+            header { 
+                padding: 10px 15px; 
+                width: 95%;
+                top: 10px;
+            }
+            .nav-links { display: none; }
+            .btn-header span { display: none; }
+
+            /* Formulário Mobile - Alinhamento e Organização */
+            .glass-card {
+                padding: 20px; /* Menos padding lateral */
+            }
+
+            .form-row {
+                flex-direction: column; /* Um item abaixo do outro */
+                gap: 0;
+            }
+
+            .form-row > div {
+                width: 100%; /* Largura total */
+                margin-bottom: 15px; /* Espaço entre os itens */
+            }
+
+            /* inputs ocupando largura total */
+            .form-control {
+                font-size: 16px; /* Evita zoom automático no iOS */
+                padding: 14px;
+            }
+
+            /* Último item do grupo */
+            .form-row > div:last-child {
+                margin-bottom: 15px; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">
+            <!-- 
+               [LOGO] 
+               1. Salve a logo como 'logo.png' na pasta.
+               2. Remova o comentário da linha abaixo:
+            -->
+            <!-- <img src="logo.png" alt="Logo Cliente"> -->
+            
+            <!-- Logo Provisória (Apague se usar imagem) -->
+            <i class="fas fa-truck-fast"></i>
+            <span>AZ Transporte</span>
+        </a>
+        
+        <nav class="nav-links">
+            <a href="#inicio">Início</a>
+            <a href="#rota">Serviços</a>
+            <a href="#depoimentos">Depoimentos</a>
+            <a href="#faq">Ajuda</a>
+        </nav>
+
+        <a href="#contato" class="btn-header">
+            <i class="fab fa-whatsapp"></i> <span>(62) 99400-8151</span>
+        </a>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-grid">
+                
+                <div class="hero-text">
+                    <span class="hero-tag">Logística Especializada</span>
+                    <h1>Conexão Expressa<br>Catalão ↔ Goiânia</h1>
+                    <p>Transporte seguro de cargas fracionadas e encomendas. Coleta na porta em Goiânia e entrega expressa em Catalão e toda a região.</p>
+                </div>
+
+                <div class="glass-card" id="contato">
+                    <h3 style="margin-bottom: 24px; font-size: 1.3rem; text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <i class="fas fa-calculator" style="color: var(--cor-destaque);"></i> Cotação Online
+                    </h3>
+                    
+                    <form onsubmit="enviarCotacao(event)">
+                        <!-- Cliente e Contato -->
+                        <div class="form-row">
+                            <div style="flex: 1.5;">
+                                <label class="input-label">Nome / Empresa</label>
+                                <input type="text" id="nome" class="form-control" placeholder="Seu nome" required>
+                            </div>
+                            <div style="flex: 1;">
+                                <label class="input-label">WhatsApp</label>
+                                <input type="tel" id="contato_cliente" class="form-control" placeholder="(62)..." required>
+                            </div>
+                        </div>
+
+                        <!-- Cidades (Origem/Destino) -->
+                        <div class="form-row">
+                            <div style="flex: 1;">
+                                <label class="input-label">Cidade Origem</label>
+                                <select id="origem" class="form-control" required>
+                                    <option value="" disabled selected>Coletar em...</option>
+                                    <option>Goiânia</option>
+                                    <option>Catalão</option>
+                                    <option>Aparecida de Goiânia</option>
+                                    <option>Bela Vista de Goiás</option>
+                                    <option>Cristianópolis</option>
+                                    <option>Santa Cruz de Goiás</option>
+                                    <option>Palmelo</option>
+                                    <option>Pires do Rio</option>
+                                    <option>Urutaí</option>
+                                    <option>Ipameri</option>
+                                    <option>Outra</option>
+                                </select>
+                            </div>
+                            <div style="flex: 1;">
+                                <label class="input-label">Cidade Destino</label>
+                                <select id="destino" class="form-control" required>
+                                    <option value="" disabled selected>Levar para...</option>
+                                    <option>Catalão</option>
+                                    <option>Goiânia</option>
+                                    <option>Aparecida de Goiânia</option>
+                                    <option>Bela Vista de Goiás</option>
+                                    <option>Cristianópolis</option>
+                                    <option>Santa Cruz de Goiás</option>
+                                    <option>Palmelo</option>
+                                    <option>Pires do Rio</option>
+                                    <option>Urutaí</option>
+                                    <option>Ipameri</option>
+                                    <option>Outra</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Endereços (COM CEP) -->
+                        <div class="form-row">
+                            <div style="flex: 2;">
+                                <label class="input-label">Endereço de Coleta</label>
+                                <input type="text" id="end_coleta" class="form-control" placeholder="Rua, Bairro, Nº..." required>
+                            </div>
+                            <div style="flex: 1;">
+                                <label class="input-label">CEP Coleta</label>
+                                <input type="text" id="cep_coleta" class="form-control" placeholder="00000-000">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div style="flex: 2;">
+                                <label class="input-label">Endereço de Entrega</label>
+                                <input type="text" id="end_entrega" class="form-control" placeholder="Rua, Bairro, Nº..." required>
+                            </div>
+                            <div style="flex: 1;">
+                                <label class="input-label">CEP Entrega</label>
+                                <input type="text" id="cep_entrega" class="form-control" placeholder="00000-000">
+                            </div>
+                        </div>
+
+                        <!-- Detalhes da Carga -->
+                        <div class="form-row">
+                            <div style="flex: 1;">
+                                <label class="input-label">Peso (kg)</label>
+                                <input type="number" id="peso" class="form-control" placeholder="00">
+                            </div>
+                            <div style="flex: 1;">
+                                <label class="input-label">Volume (Qtd)</label>
+                                <input type="number" id="volume" class="form-control" placeholder="00">
+                            </div>
+                            <div style="flex: 2;">
+                                <label class="input-label">Medidas (cm)</label>
+                                <input type="text" id="medidas" class="form-control" placeholder="Larg x Alt x Prof">
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 20px;">
+                            <label class="input-label">Observações</label>
+                            <textarea id="obs" class="form-control" rows="2" placeholder="Ex: Carga frágil, horário específico..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">
+                            Solicitar Orçamento no WhatsApp
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Rota -->
+    <section class="section-padding" id="rota">
+        <div class="container">
+            <div class="section-header">
+                <p>Simples e Rápido</p>
+                <h2>Nosso Processo</h2>
+            </div>
+            <div class="process-grid">
+                <div class="process-card">
+                    <div class="process-number">01</div>
+                    <div class="process-icon"><i class="fas fa-box-open"></i></div>
+                    <h4>Coleta</h4>
+                    <p>Buscamos no endereço indicado em Goiânia ou região metropolitana com nossa frota urbana.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">02</div>
+                    <div class="process-icon"><i class="fas fa-truck-moving"></i></div>
+                    <h4>Transporte</h4>
+                    <p>Viagem expressa para Catalão, passando por Pires do Rio e Ipameri.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">03</div>
+                    <div class="process-icon"><i class="fas fa-check-circle"></i></div>
+                    <h4>Entrega</h4>
+                    <p>Entrega final direto no endereço do destinatário com confirmação digital.</p>
+                </div>
+            </div>
+            
+            <div class="cities-grid">
+                <span class="city-tag active">Catalão</span>
+                <span class="city-tag">Goiânia</span>
+                <span class="city-tag">Aparecida</span>
+                <span class="city-tag">Bela Vista</span>
+                <span class="city-tag">Cristianópolis</span>
+                <span class="city-tag">Santa Cruz</span>
+                <span class="city-tag">Palmelo</span>
+                <span class="city-tag">Pires do Rio</span>
+                <span class="city-tag">Urutaí</span>
+                <span class="city-tag">Ipameri</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="section-padding" id="depoimentos" style="background: rgba(255,255,255,0.01);">
+        <div class="container">
+            <div class="section-header">
+                <p>Confiança</p>
+                <h2>Clientes Satisfeitos</h2>
+            </div>
+            <div class="process-grid"> <!-- Reutilizando grid para consistência -->
+                <div class="process-card" style="padding: 30px;">
+                    <div style="color: #fbbf24; margin-bottom: 15px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p style="font-style: italic; margin-bottom: 20px;">"A melhor opção para trazer peças de Goiânia para minha oficina. Rápido e barato."</p>
+                    <strong>Oficina Central</strong> <span style="color: var(--text-gray); font-size: 0.9rem;">- Catalão</span>
+                </div>
+                <div class="process-card" style="padding: 30px;">
+                    <div style="color: #fbbf24; margin-bottom: 15px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p style="font-style: italic; margin-bottom: 20px;">"Atendimento excelente pelo WhatsApp. A coleta foi pontual."</p>
+                    <strong>Mariana Costa</strong> <span style="color: var(--text-gray); font-size: 0.9rem;">- E-commerce</span>
+                </div>
+                <div class="process-card" style="padding: 30px;">
+                    <div style="color: #fbbf24; margin-bottom: 15px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p style="font-style: italic; margin-bottom: 20px;">"Minhas encomendas chegam sempre intactas. Recomendo para todos."</p>
+                    <strong>Ricardo Souza</strong> <span style="color: var(--text-gray); font-size: 0.9rem;">- Lojista</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-padding" id="faq">
+        <div class="container" style="max-width: 800px;">
+            <div class="section-header">
+                <p>Suporte</p>
+                <h2>Dúvidas Comuns</h2>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Qual o prazo de entrega? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Entregamos geralmente em 24h úteis para a rota principal.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Como funciona o pagamento? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Pode ser feito via PIX, dinheiro ou transferência no ato da entrega ou coleta.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Vocês transportam mudanças? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Trabalhamos principalmente com cargas fracionadas e encomendas. Mudanças pequenas podem ser avaliadas.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h3 style="color: white; margin-bottom: 10px;">Trans<span style="color: var(--cor-destaque);">Route</span></h3>
+            <p style="font-size: 0.9rem;">Logística Inteligente Catalão ↔ Goiânia</p>
+            <p style="font-size: 0.8rem; margin-top: 20px; color: var(--text-gray);">&copy; 2024. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        function toggleFaq(element) {
+            const isActive = element.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
+            if (!isActive) element.classList.add('active');
+        }
+
+        function enviarCotacao(e) {
+            e.preventDefault();
+            
+            const dados = {
+                nome: document.getElementById('nome').value,
+                contato: document.getElementById('contato_cliente').value,
+                origem: document.getElementById('origem').value,
+                destino: document.getElementById('destino').value,
+                endColeta: document.getElementById('end_coleta').value,
+                cepColeta: document.getElementById('cep_coleta').value,
+                endEntrega: document.getElementById('end_entrega').value,
+                cepEntrega: document.getElementById('cep_entrega').value,
+                peso: document.getElementById('peso').value,
+                volume: document.getElementById('volume').value,
+                medidas: document.getElementById('medidas').value,
+                obs: document.getElementById('obs').value
+            };
+
+            const texto = `*🚚 NOVA COTAÇÃO SITE*%0A%0A` +
+                          `👤 *Cliente:* ${dados.nome}%0A` +
+                          `📱 *WhatsApp:* ${dados.contato}%0A%0A` +
+                          `📍 *ROTA:* ${dados.origem} ➝ ${dados.destino}%0A` +
+                          `🏠 *Coleta:* ${dados.endColeta} (CEP: ${dados.cepColeta})%0A` +
+                          `🏢 *Entrega:* ${dados.endEntrega} (CEP: ${dados.cepEntrega})%0A%0A` +
+                          `📦 *CARGA:*%0A` +
+                          `- Peso: ${dados.peso}kg%0A` +
+                          `- Vol: ${dados.volume}%0A` +
+                          `- Medidas: ${dados.medidas}%0A%0A` +
+                          `📝 *Obs:* ${dados.obs}`;
+
+            window.open(`https://wa.me/5562994008151?text=${texto}`, '_blank');
+        }
+    </script>
+
+</body>
+</html>
